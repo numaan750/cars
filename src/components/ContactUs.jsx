@@ -11,7 +11,7 @@ import {
 import { FiRefreshCw } from "react-icons/fi";
 
 const contactInfo = [
-  { title: "Email", value: "hello@devsrank.com", Icon: HiOutlineMail },
+  { title: "Email", value: "support@carix.com", Icon: HiOutlineMail },
   { title: "Contact", value: "+92 (300) 1234 968", Icon: HiOutlinePhone },
   { title: "Address", value: "Faisalabad, Pakistan", Icon: HiOutlineHome },
 ];
