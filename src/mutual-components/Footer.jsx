@@ -1,19 +1,26 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { FaApple, FaHeart, FaLinkedinIn, FaFacebookF, FaInstagram, FaYoutube } from 'react-icons/fa';
+import Link from "next/link";
+import Image from "next/image";
+import {
+  FaApple,
+  FaHeart,
+  FaLinkedinIn,
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+} from "react-icons/fa";
 
 const footerLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Privacy Policy', href: '/privacy-policy' },
-  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: "Home", href: "/" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const socialLinks = [
-  { label: 'LinkedIn', href: '#', Icon: FaLinkedinIn },
-  { label: 'Facebook', href: '#', Icon: FaFacebookF },
-  { label: 'Instagram', href: '#', Icon: FaInstagram },
-  { label: 'YouTube', href: '#', Icon: FaYoutube },
+  { label: "LinkedIn", href: "#", Icon: FaLinkedinIn },
+  { label: "Facebook", href: "#", Icon: FaFacebookF },
+  { label: "Instagram", href: "#", Icon: FaInstagram },
+  { label: "YouTube", href: "#", Icon: FaYoutube },
 ];
 
 export default function Footer() {
@@ -26,11 +33,15 @@ export default function Footer() {
             Start Building Your Dream Car With AI
           </h2>
           <p className="mx-auto mt-3 max-w-[830px] text-sm leading-relaxed text-white sm:mt-4 sm:text-base lg:mt-5 lg:text-xl lg:leading-9">
-            Download Carix – AI Car Builder &amp; Modifier and instantly design, customize, and transform your vehicles with AI.
+            Download Carix – AI Car Builder &amp; Modifier and instantly design,
+            customize, and transform your vehicles with AI.
           </p>
 
           <Link
-            href="/download"
+            href="https://apps.apple.com/pk/app/car-modification-carix/id6754066173"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Carix app"
             className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#FFFFFF4D] px-5 py-[11px] text-sm font-semibold text-white transition-colors hover:bg-white/40 sm:mt-8 lg:mt-10 lg:px-[30px] lg:py-3.5 lg:text-[15px]"
           >
             <FaApple className="text-lg lg:text-xl" />
@@ -48,7 +59,9 @@ export default function Footer() {
               height={64}
               className="h-12 w-12 rounded-xl object-cover sm:h-14 sm:w-14 lg:h-16 lg:w-16"
             />
-            <span className="text-xl font-bold text-white sm:text-2xl">Carix</span>
+            <span className="text-xl font-bold text-white sm:text-2xl">
+              Carix
+            </span>
           </Link>
 
           {/* Links */}
@@ -66,8 +79,9 @@ export default function Footer() {
 
           {/* Copyright */}
           <p className="mt-6 max-w-xs text-center text-xs leading-relaxed text-white/70 sm:mt-8 sm:text-sm">
-            © 2026 Carix. Built with{' '}
-            <FaHeart className="inline align-[-1px] text-[#FF0A45]" /> by Devsrank Pvt. Ltd. All rights reserved
+            © 2026 Carix. Built with{" "}
+            <FaHeart className="inline align-[-1px] text-[#FF0A45]" /> by
+            Devsrank Pvt. Ltd. All rights reserved
           </p>
 
           {/* Social icons */}
