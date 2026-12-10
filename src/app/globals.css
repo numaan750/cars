@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-kanit);
+}
+
+body {
+  background-color: black;
+  color: #0d0d0d;
+  font-family: var(--font-kanit), sans-serif;
+}
+
+.mycontainer {
+  width: 90%;
+  max-width: 1440px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.captcha-grid {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .captcha-grid {
+    grid-template-columns: 220px minmax(0, 1fr) 52px;
+    gap: 12px;
+  }
+}
+
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form textarea:-webkit-autofill,
+.contact-form textarea:-webkit-autofill:hover,
+.contact-form textarea:-webkit-autofill:focus,
+.contact-form input:autofill,
+.contact-form textarea:autofill {
+  -webkit-box-shadow: 0 0 0 1000px #210a09 inset !important;
+  box-shadow: 0 0 0 1000px #210a09 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+}
