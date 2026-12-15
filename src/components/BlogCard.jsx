@@ -7,6 +7,7 @@ export default function BlogCard({ post }) {
     <article className="h-full overflow-hidden rounded-3xl border border-white/10 bg-[#111111] transition hover:-translate-y-1 hover:border-[#FF003C]/70 hover:shadow-[0_16px_50px_#ff003c20]">
       <Link
         href={`/blog/${encodeURIComponent(post.slug)}`}
+        prefetch={false}
         className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF003C]"
       >
         <div className="p-4">

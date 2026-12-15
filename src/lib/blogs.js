@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import sanitizeHtml from "sanitize-html";
 
 export const BLOG_POSTS_CACHE_TAG = "rankonpilot-blog-posts";
@@ -274,7 +275,7 @@ function getFaqs(value) {
     .filter(Boolean);
 }
 
-function normalizePost(record, websiteOrigin) {
+function normalizePost(record, websiteOrigin, includeBody = false) {
   if (!record || typeof record !== "object") {
     return null;
   }
@@ -312,23 +313,26 @@ function normalizePost(record, websiteOrigin) {
     return null;
   }
 
-  const rawHtml = firstString(
-    record.bodyHtml,
-    record.body_html,
-    record.contentHtml,
-    record.content_html,
-    record.html,
-    record.content,
-    record.body,
-  );
-  const declaredSections = getSections(
-    record.sections ?? record.tableOfContents,
-  );
-  const { bodyHtml: htmlWithHeadingIds, headings } = addHeadingIds(
-    rawHtml,
-    declaredSections,
-  );
-  const bodyHtml = sanitizeHtml(htmlWithHeadingIds, sanitizeOptions);
+  const rawHtml = includeBody
+    ? firstString(
+        record.bodyHtml,
+        record.body_html,
+        record.contentHtml,
+        record.content_html,
+        record.html,
+        record.content,
+        record.body,
+      )
+    : "";
+  const declaredSections = includeBody
+    ? getSections(record.sections ?? record.tableOfContents ?? record.headings)
+    : [];
+  const { bodyHtml: htmlWithHeadingIds, headings } = includeBody
+    ? addHeadingIds(rawHtml, declaredSections)
+    : { bodyHtml: "", headings: [] };
+  const bodyHtml = includeBody
+    ? sanitizeHtml(htmlWithHeadingIds, sanitizeOptions)
+    : "";
   const rawExcerpt = firstString(
     record.excerpt,
     record.metaDescription,
@@ -392,8 +396,12 @@ function normalizePost(record, websiteOrigin) {
       record.imageHeight ?? record.image_height,
       800,
     ),
-    sections: headings.length ? headings : declaredSections,
-    faqs: getFaqs(record.faqs ?? record.faq),
+    sections: includeBody
+      ? headings.length
+        ? headings
+        : declaredSections
+      : [],
+    faqs: includeBody ? getFaqs(record.faqs ?? record.faq) : [],
     bodyHtml,
   };
 }
@@ -498,6 +506,47 @@ async function loadBlogPosts() {
     );
 }
 
+async function loadBlogPostBySlug(slug) {
+  const { endpointUrl, apiKey, websiteOrigin } = getApiConfig();
+  const requestUrl = new URL(endpointUrl);
+  requestUrl.searchParams.set("slug", slug);
+
+  let response;
+  try {
+    response = await fetch(requestUrl, {
+      method: "GET",
+      cache: "force-cache",
+      next: { revalidate: 3600, tags: [BLOG_POSTS_CACHE_TAG] },
+      signal: AbortSignal.timeout(15000),
+      headers: { Accept: "application/json", "x-api-key": apiKey },
+    });
+  } catch (error) {
+    throw new Error("Could not connect to the RankOnPilot blog API.", {
+      cause: error,
+    });
+  }
+  if (!response.ok) {
+    throw new Error(
+      `RankOnPilot blog API returned HTTP ${response.status} for article ${slug}.`,
+    );
+  }
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch (error) {
+    throw new Error("RankOnPilot returned an invalid JSON response.", {
+      cause: error,
+    });
+  }
+
+  const record = extractPosts(payload)?.find(
+    (item) =>
+      firstString(item?.slug, item?.path).replace(/^\/+|\/+$/g, "") === slug,
+  );
+  return record ? normalizePost(record, websiteOrigin, true) : null;
+}
+
 export async function getBlogPostsResult() {
   try {
     return { available: true, posts: await loadBlogPosts() };
@@ -524,20 +573,25 @@ export function getBlogPostSummary(post) {
   };
 }
 
-export async function getBlogPostPageData(slug) {
-  const result = await getBlogPostsResult();
-  if (!result.available) {
+export const getBlogPostPageData = cache(async (slug) => {
+  let post;
+  try {
+    post = await loadBlogPostBySlug(slug);
+  } catch (error) {
+    console.error(`Could not load Carix blog article "${slug}":`, error);
     return { unavailable: true };
   }
-
-  const post = result.posts.find((item) => item.slug === slug);
   if (!post) {
     return null;
   }
-  const relatedPosts = result.posts
-    .filter((item) => item.slug !== post.slug)
-    .slice(0, 3)
-    .map(getBlogPostSummary);
+
+  const result = await getBlogPostsResult();
+  const relatedPosts = result.available
+    ? result.posts
+        .filter((item) => item.slug !== post.slug)
+        .slice(0, 3)
+        .map(getBlogPostSummary)
+    : [];
 
   return { post, relatedPosts };
-}
+});

@@ -255,6 +255,7 @@ export default function BlogPost({ post, relatedPosts }) {
                     >
                       <Link
                         href={`/blog/${encodeURIComponent(relatedPost.slug)}`}
+                        prefetch={false}
                         className="break-words text-sm font-medium leading-snug text-white/75 transition-colors hover:text-[#FF536F]"
                       >
                         {relatedPost.title}
