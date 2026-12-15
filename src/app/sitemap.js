@@ -1,10 +1,11 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { headers } from "next/headers";
 import { homePageLocales } from "@/content/homePageContent";
 import {
   BLOG_POSTS_CACHE_TAG,
   getBlogPostsResult,
 } from "@/lib/blogs";
-import { SITE_URL } from "@/lib/siteConfig";
+import { getRequestSiteUrl } from "@/lib/siteConfig";
 
 const homePages = [
   { locale: "en", path: "/" },
@@ -23,11 +24,11 @@ const staticPages = [
   },
 ];
 
-function getAbsoluteUrl(path) {
-  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+function getAbsoluteUrl(siteUrl, path) {
+  return path === "/" ? siteUrl : `${siteUrl}${path}`;
 }
 
-export default async function sitemap() {
+async function getSitemapEntries(siteUrl) {
   "use cache";
 
   cacheTag(BLOG_POSTS_CACHE_TAG);
@@ -39,21 +40,26 @@ export default async function sitemap() {
 
   return [
     ...homePages.map(({ locale, path }) => ({
-      url: getAbsoluteUrl(path),
+      url: getAbsoluteUrl(siteUrl, path),
       lastModified,
       priority: locale === "en" ? 1 : 0.9,
     })),
     ...staticPages.map(({ path, ...metadata }) => ({
-      url: getAbsoluteUrl(path),
+      url: getAbsoluteUrl(siteUrl, path),
       ...metadata,
     })),
     ...(blogResult.available
       ? blogResult.posts.map((post) => ({
-          url: getAbsoluteUrl(`/blog/${post.slug}`),
+          url: getAbsoluteUrl(siteUrl, `/blog/${post.slug}`),
           lastModified: post.dateTime,
           changeFrequency: "monthly",
           priority: 0.6,
         }))
       : []),
   ];
+}
+
+export default async function sitemap() {
+  const siteUrl = getRequestSiteUrl(await headers());
+  return getSitemapEntries(siteUrl);
 }

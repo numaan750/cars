@@ -1,11 +1,14 @@
-import { SITE_URL } from "@/lib/siteConfig";
+import { headers } from "next/headers";
+import { getRequestSiteUrl } from "@/lib/siteConfig";
 
-export default function robots() {
+export default async function robots() {
+  const siteUrl = getRequestSiteUrl(await headers());
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
