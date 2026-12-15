@@ -13,6 +13,7 @@ import {
   getShellTranslations,
 } from "@/content/siteShellTranslations";
 import { getAppStoreUrl } from "@/lib/markets";
+import HomeLogoLink from "./HomeLogoLink";
 
 const socialLinks = [
   { label: "LinkedIn", href: "#", Icon: FaLinkedinIn },
@@ -62,7 +63,10 @@ export default function Footer({ locale = "en" }) {
 
         {/* Logo */}
         <div className="mt-10 flex flex-col items-center sm:mt-12 lg:mt-16">
-          <Link href={homeHref} className="flex flex-col items-center gap-3">
+          <HomeLogoLink
+            href={homeHref}
+            className="flex flex-col items-center gap-3"
+          >
             <Image
               src="/carix.png"
               alt={copy.logoAlt}
@@ -74,7 +78,7 @@ export default function Footer({ locale = "en" }) {
             <span className="text-xl font-bold text-white sm:text-2xl">
               Carix
             </span>
-          </Link>
+          </HomeLogoLink>
 
           {/* Links */}
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-8 sm:gap-x-10">

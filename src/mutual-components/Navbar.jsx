@@ -10,6 +10,7 @@ import {
   getShellTranslations,
 } from "@/content/siteShellTranslations";
 import { getAppStoreUrl } from "@/lib/markets";
+import HomeLogoLink from "./HomeLogoLink";
 
 export default function Navbar({ locale = "en" }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,7 +42,7 @@ export default function Navbar({ locale = "en" }) {
           {isOpen ? <HiX size={28} /> : <HiMenu size={28} />}
         </button>
 
-        <Link
+        <HomeLogoLink
           href={homeHref}
           onClick={closeMenu}
           className="flex items-center gap-2 text-white min-[480px]:justify-self-center min-[480px]:gap-2.5 lg:justify-self-start"
@@ -58,7 +59,7 @@ export default function Navbar({ locale = "en" }) {
           <span className="text-[17px] font-bold min-[480px]:text-xl lg:text-[22px]">
             Carix
           </span>
-        </Link>
+        </HomeLogoLink>
 
         <nav className="hidden items-center justify-center gap-12 lg:flex">
           {navLinks.map((link) => (
