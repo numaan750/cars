@@ -109,7 +109,7 @@ export default function BlogPost({ post, relatedPosts }) {
                     width={post.imageWidth}
                     height={post.imageHeight}
                     unoptimized
-                    priority
+                    preload
                     sizes="(max-width: 1024px) 90vw, 65vw"
                     className="block h-auto w-full object-cover"
                   />

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import sanitizeHtml from "sanitize-html";
 
 export const BLOG_POSTS_CACHE_TAG = "rankonpilot-blog-posts";
@@ -422,8 +422,7 @@ async function loadBlogPosts() {
     try {
       response = await fetch(requestUrl, {
         method: "GET",
-        cache: "force-cache",
-        next: { revalidate: 3600, tags: [BLOG_POSTS_CACHE_TAG] },
+        cache: "no-store",
         signal: AbortSignal.timeout(15000),
         headers: { Accept: "application/json", "x-api-key": apiKey },
       });
@@ -515,8 +514,7 @@ async function loadBlogPostBySlug(slug) {
   try {
     response = await fetch(requestUrl, {
       method: "GET",
-      cache: "force-cache",
-      next: { revalidate: 3600, tags: [BLOG_POSTS_CACHE_TAG] },
+      cache: "no-store",
       signal: AbortSignal.timeout(15000),
       headers: { Accept: "application/json", "x-api-key": apiKey },
     });
@@ -548,10 +546,16 @@ async function loadBlogPostBySlug(slug) {
 }
 
 export async function getBlogPostsResult() {
+  "use cache";
+
+  cacheTag(BLOG_POSTS_CACHE_TAG);
+
   try {
-    return { available: true, posts: await loadBlogPosts() };
-  } catch (error) {
-    console.error("Could not load Carix blog articles:", error);
+    const posts = await loadBlogPosts();
+    cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
+    return { available: true, posts };
+  } catch {
+    cacheLife({ stale: 30, revalidate: 60, expire: 300 });
     return { available: false, posts: [] };
   }
 }
@@ -573,18 +577,24 @@ export function getBlogPostSummary(post) {
   };
 }
 
-export const getBlogPostPageData = cache(async (slug) => {
+export async function getBlogPostPageData(slug) {
+  "use cache";
+
+  cacheTag(BLOG_POSTS_CACHE_TAG);
+
   let post;
   try {
     post = await loadBlogPostBySlug(slug);
-  } catch (error) {
-    console.error(`Could not load Carix blog article "${slug}":`, error);
+  } catch {
+    cacheLife({ stale: 30, revalidate: 60, expire: 300 });
     return { unavailable: true };
   }
   if (!post) {
+    cacheLife({ stale: 60, revalidate: 300, expire: 1800 });
     return null;
   }
 
+  cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
   const result = await getBlogPostsResult();
   const relatedPosts = result.available
     ? result.posts
@@ -594,4 +604,4 @@ export const getBlogPostPageData = cache(async (slug) => {
     : [];
 
   return { post, relatedPosts };
-});
+}

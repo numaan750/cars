@@ -4,23 +4,11 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 
-const cars = [
-  {
-    src: "/home-images/Discover-Your-Next-Dream-Car-1.png",
-    alt: "Blue sports car",
-  },
-  { src: "/home-images/Discover-Your-Next-Dream-Car.png", alt: "Red supercar" },
-  {
-    src: "/home-images/Discover-Your-Next-Dream.png",
-    alt: "Yellow off-road SUV",
-  },
-];
-
-export default function DreamCars() {
+export default function DreamCars({ copy }) {
   const [current, setCurrent] = useState(1);
   const [direction, setDirection] = useState(0);
 
-  const total = cars.length;
+  const total = copy.cars.length;
 
   const goPrev = () => setDirection((prev) => prev || -1);
   const goNext = () => setDirection((prev) => prev || 1);
@@ -48,11 +36,10 @@ export default function DreamCars() {
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-            Discover Your Next Dream Car
+            {copy.title}
           </h2>
           <p className="mt-2 text-base font-medium text-white sm:text-lg lg:text-xl">
-            Discover stunning AI-generated car designs and find inspiration for
-            your next custom build.
+            {copy.description}
           </p>
         </div>
 
@@ -87,11 +74,11 @@ export default function DreamCars() {
                   }`}
                 >
                   <Image
-                    src={cars[carIndex].src}
-                    alt={cars[carIndex].alt}
+                    src={copy.cars[carIndex].src}
+                    alt={copy.cars[carIndex].alt}
                     width={800}
                     height={1087}
-                    loading="eager"
+                    sizes="(max-width: 639px) 86vw, 28vw"
                     className="h-auto w-full rounded-2xl lg:rounded-3xl"
                   />
                 </div>
@@ -101,7 +88,7 @@ export default function DreamCars() {
           {/* Left arrow */}
           <button
             onClick={goPrev}
-            aria-label="Previous car"
+            aria-label={copy.previous}
             className="absolute left-0 z-10 top-1/2 flex h-12 w-12 -translate-x-[45%] -translate-y-1/2 items-center justify-center rounded-full border-4 border-black bg-[#333333] text-white transition-colors hover:bg-[#4d4d4d] sm:left-0 sm:-translate-x-1/2 sm:h-14 sm:w-14 lg:h-20 lg:w-20 lg:border-[6px]"
           >
             <HiArrowLeft className="text-2xl lg:text-4xl" />
@@ -110,7 +97,7 @@ export default function DreamCars() {
           {/* Right arrow */}
           <button
             onClick={goNext}
-            aria-label="Next car"
+            aria-label={copy.next}
             className="absolute right-0 z-10 top-1/2 flex h-12 w-12 translate-x-[45%] -translate-y-1/2 items-center justify-center rounded-full border-4 border-black bg-[#333333] text-white transition-colors hover:bg-[#4d4d4d] sm:right-0 sm:translate-x-1/2 sm:h-14 sm:w-14 lg:h-20 lg:w-20 lg:border-[6px]"
           >
             <HiArrowRight className="text-2xl lg:text-4xl" />

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { getAppStoreUrl } from "@/lib/markets";
 
 const dome =
   "absolute bottom-10 left-1/2 aspect-square w-[220%] -translate-x-1/2 rounded-full sm:bottom-14 sm:w-[180%] lg:bottom-16 lg:w-[150%]";
@@ -18,7 +20,9 @@ const ringLines = [
   "-rotate-[15.5deg] sm:-rotate-[19.5deg] lg:-rotate-[24deg]",
 ];
 
-export default function Hero() {
+export default function Hero({ copy, locale = "en" }) {
+  const appStoreUrl = getAppStoreUrl(locale);
+
   return (
     <section className="relative overflow-hidden bg-black [container-type:inline-size]">
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#E32A2F] to-[#6B0405] " />
@@ -59,16 +63,30 @@ export default function Hero() {
       </div>
       <div className="mycontainer relative z-10 flex flex-col items-center pb-30  pt-28 text-center sm:pb-52 sm:pt-32 lg:pb-64 lg:pt-40">
         <h1 className="mx-auto w-full max-w-[92cqw] text-balance text-[clamp(28px,8.5cqw,40px)] font-bold leading-tight text-white sm:max-w-[64cqw] sm:text-[clamp(30px,5cqw,48px)] lg:max-w-[min(64cqw,42rem)] lg:text-6xl">
-          Build Your Dream Car <span className="lg:block">With AI</span>
+          {copy.titleStart} <span className="lg:block">{copy.titleEnd}</span>
         </h1>
 
-        <div className="relative mt-6 flex w-[110%] max-w-[900px] justify-center sm:mt-8 sm:w-[75%] lg:mt-10 lg:w-[60%]">
+        <p className="mx-auto mt-4 max-w-2xl px-2 text-sm leading-relaxed text-white/85 sm:mt-5 sm:text-base lg:text-lg">
+          {copy.description}
+        </p>
+
+        <Link
+          href={appStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FF003C] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#D90032] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+        >
+          {copy.cta}
+        </Link>
+
+        <div className="relative mt-7 flex w-[110%] max-w-[900px] justify-center sm:mt-8 sm:w-[75%] lg:mt-10 lg:w-[60%]">
           <Image
             src="/home-images/Build-Your-Dream-Car-With-AI.png"
-            alt="Red car top view"
+            alt={copy.imageAlt}
             width={900}
             height={450}
-            priority
+            preload
+            sizes="(max-width: 639px) 99vw, (max-width: 1023px) 68vw, 54vw"
             className="h-auto w-full"
           />
         </div>

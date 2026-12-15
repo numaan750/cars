@@ -44,8 +44,8 @@ export default function AboutPage({ data }) {
             alt={data.imageAlt}
             width={1000}
             height={760}
+            sizes="(max-width: 1023px) 90vw, 45vw"
             className="h-auto w-full rounded-3xl"
-            priority
           />
         </div>
       </section>

@@ -5,26 +5,36 @@ import Link from "next/link";
 import Image from "next/image";
 import { HiMenu, HiX } from "react-icons/hi";
 import { FaApple } from "react-icons/fa";
+import {
+  getHomeHref,
+  getShellTranslations,
+} from "@/content/siteShellTranslations";
+import { getAppStoreUrl } from "@/lib/markets";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
-];
-
-export default function Navbar() {
+export default function Navbar({ locale = "en" }) {
   const [isOpen, setIsOpen] = useState(false);
+  const copy = getShellTranslations(locale);
+  const homeHref = getHomeHref(locale);
+  const appStoreUrl = getAppStoreUrl(locale);
+  const navLinks = [
+    { label: copy.nav.home, href: homeHref },
+    { label: copy.nav.blog, href: "/blog" },
+    { label: copy.nav.about, href: "/about" },
+    { label: copy.nav.contact, href: "/contact" },
+  ];
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="absolute left-0 top-0 z-50 w-full bg-transparent">
+    <header
+      lang={copy.languageTag}
+      className="absolute left-0 top-0 z-50 w-full bg-transparent"
+    >
       <div className="mycontainer flex items-center gap-2 py-3.5 min-[480px]:grid min-[480px]:grid-cols-[1fr_auto_1fr] lg:py-5">
         <button
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={copy.menuToggle}
           aria-expanded={isOpen}
           className="flex items-center justify-self-start p-1 text-white lg:hidden"
         >
@@ -32,16 +42,17 @@ export default function Navbar() {
         </button>
 
         <Link
-          href="/"
+          href={homeHref}
           onClick={closeMenu}
           className="flex items-center gap-2 text-white min-[480px]:justify-self-center min-[480px]:gap-2.5 lg:justify-self-start"
         >
           <Image
             src="/carix.png"
-            alt="Carix logo"
+            alt={copy.logoAlt}
             width={52}
             height={52}
-            priority
+            loading="eager"
+            sizes="(max-width: 479px) 34px, (max-width: 1023px) 40px, 52px"
             className="h-[34px] w-[34px] rounded-[10px] object-cover min-[480px]:h-10 min-[480px]:w-10 lg:h-[52px] lg:w-[52px]"
           />
           <span className="text-[17px] font-bold min-[480px]:text-xl lg:text-[22px]">
@@ -62,14 +73,14 @@ export default function Navbar() {
         </nav>
 
         <Link
-          href="https://apps.apple.com/pk/app/car-modification-carix/id6754066173"
+          href={appStoreUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Download Carix app"
+          aria-label={copy.downloadLabel}
           className="ml-auto flex items-center gap-2 whitespace-nowrap rounded-full bg-[#FFFFFF4D] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/40 min-[480px]:px-5 min-[480px]:py-[11px] min-[480px]:text-sm lg:px-[30px] lg:py-3.5 lg:text-[15px]"
         >
           <FaApple className="text-base min-[480px]:text-lg lg:text-xl" />
-          Get The App
+          {copy.appCta}
         </Link>
       </div>
       {isOpen && (

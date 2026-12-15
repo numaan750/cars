@@ -4,35 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { HiChevronDown } from "react-icons/hi";
 
-const faqs = [
-  {
-    question: "What is Carix and how does it work?",
-    answer:
-      "Carix is an innovative AI-powered car builder and modifier app that allows you to bring your automotive imagination to life. Whether you want to create a completely new car design, customize an existing vehicle, experiment with different rims and colors.",
-  },
-  {
-    question: "Can I create a car design from any photo?",
-    answer:
-      "Yes, you can upload a clear photo of any car and Carix will use it as the base for your new design.",
-  },
-  {
-    question: "Can I design a car if I don’t own one?",
-    answer:
-      "Yes, you do not need to own a car. You can start from any car image or generate a design from your own idea.",
-  },
-  {
-    question: "Can I customize any type of car?",
-    answer:
-      "Yes, Carix works with sedans, SUVs, sports cars, trucks and more, so you can customize almost any type of car.",
-  },
-  {
-    question: "Can I save or share my car designs?",
-    answer:
-      "Yes, you can save your designs to your device and share them with friends or on social media.",
-  },
-];
-
-export default function Faq() {
+export default function Faq({ copy }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFaq = (index) => {
@@ -44,10 +16,10 @@ export default function Faq() {
       <div className="mycontainer">
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-            Frequent Asked Question
+            {copy.title}
           </h2>
           <p className="mt-2 text-base font-medium text-white sm:text-lg lg:text-xl">
-            Find answers to common questions about Carix
+            {copy.description}
           </p>
         </div>
 
@@ -58,15 +30,16 @@ export default function Faq() {
               <div className="absolute right-[90%] top-[77%] z-[5] h-12 w-screen origin-right -rotate-[14deg] bg-[#FF0A45] xl:h-14" />
               <Image
                 src="/home-images/Frequent-Asked-Question.png"
-                alt="Car tyre"
+                alt={copy.imageAlt}
                 width={800}
                 height={1000}
+                sizes="(max-width: 639px) 280px, (max-width: 767px) 380px, (max-width: 1023px) 450px, 45vw"
                 className="relative z-10 h-auto w-full"
               />
             </div>
           </div>
           <div className="flex flex-col gap-3 lg:ml-auto lg:w-full lg:max-w-full">
-            {faqs.map((faq, index) => {
+            {copy.items.map((faq, index) => {
               const isOpen = openIndex === index;
 
               return (

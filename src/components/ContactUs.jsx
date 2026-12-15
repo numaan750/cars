@@ -10,16 +10,27 @@ import {
 } from "react-icons/hi";
 import { FiRefreshCw } from "react-icons/fi";
 
-const contactInfo = [
-  { title: "Email", value: "support@carix.com", Icon: HiOutlineMail },
-  { title: "Contact", value: "+92 (300) 1234 968", Icon: HiOutlinePhone },
-  { title: "Address", value: "Faisalabad, Pakistan", Icon: HiOutlineHome },
-];
+const contactIcons = {
+  email: HiOutlineMail,
+  phone: HiOutlinePhone,
+  address: HiOutlineHome,
+};
 
 const inputClass =
   "w-full rounded-2xl bg-[#F342341A] px-5 py-4 text-sm font-medium text-white outline-none placeholder:text-white/60 focus:ring-2 focus:ring-[#FF0A45] sm:text-base lg:py-4";
 
-export default function ContactUs() {
+function localizedContactError(message, errors) {
+  if (message === "Please complete all form fields.") return errors.incomplete;
+  if (message === "Please enter a valid email address.") {
+    return errors.invalidEmail;
+  }
+  if (message === "The CAPTCHA is incorrect or expired.") {
+    return errors.invalidCaptcha;
+  }
+  return errors.sendFailure;
+}
+
+export default function ContactUs({ copy }) {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -48,16 +59,16 @@ export default function ContactUs() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Unable to load CAPTCHA.");
+        throw new Error(copy.captchaLoadError);
       }
 
       setCaptcha(data);
-    } catch (error) {
-      setStatus({ type: "error", message: error.message });
+    } catch {
+      setStatus({ type: "error", message: copy.captchaLoadError });
     } finally {
       setIsRefreshingCaptcha(false);
     }
-  }, []);
+  }, [copy.captchaLoadError]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -91,12 +102,15 @@ export default function ContactUs() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Unable to send your message.");
+        throw new Error(data.error || copy.errors.sendFailure);
       }
 
       setIsSubmitted(true);
     } catch (error) {
-      setStatus({ type: "error", message: error.message });
+      setStatus({
+        type: "error",
+        message: localizedContactError(error.message, copy.errors),
+      });
       await refreshCaptcha(true);
     } finally {
       setIsSubmitting(false);
@@ -114,11 +128,10 @@ export default function ContactUs() {
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-4xl text-center">
           <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-            Contact Us
+            {copy.title}
           </h2>
           <p className="mt-2 text-base font-medium leading-relaxed text-white sm:text-lg lg:text-xl lg:leading-9">
-            We are committed to processing the information in order to contact
-            you and talk about your project.
+            {copy.description}
           </p>
         </div>
 
@@ -126,29 +139,33 @@ export default function ContactUs() {
           {/* Left: Reach Us */}
           <div>
             <h3 className="mb-5 text-2xl font-bold text-white sm:text-3xl">
-              Reach Us
+              {copy.reachUs}
             </h3>
 
             <div className="flex flex-col gap-4">
-              {contactInfo.map(({ title, value, Icon }) => (
-                <div
-                  key={title}
-                  className="flex items-center gap-4 rounded-2xl bg-[#0D0D0D] sm:gap-5 p-4"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#3C0811] text-[#FF003C]">
-                    <Icon className="text-2xl sm:text-2xl" />
-                  </div>
+              {copy.info.map(({ title, value, icon }) => {
+                const Icon = contactIcons[icon];
 
-                  <div className="min-w-0">
-                    <h4 className="text-xl font-bold text-white sm:text-2xl">
-                      {title}
-                    </h4>
-                    <p className="mt-1 break-words text-base text-white sm:text-lg">
-                      {value}
-                    </p>
+                return (
+                  <div
+                    key={title}
+                    className="flex items-center gap-4 rounded-2xl bg-[#0D0D0D] sm:gap-5 p-4"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#3C0811] text-[#FF003C]">
+                      <Icon className="text-2xl sm:text-2xl" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <h4 className="text-xl font-bold text-white sm:text-2xl">
+                        {title}
+                      </h4>
+                      <p className="mt-1 break-words text-base text-white sm:text-lg">
+                        {value}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -162,11 +179,10 @@ export default function ContactUs() {
                 <HiOutlineCheckCircle className="text-4xl" />
               </div>
               <h3 className="text-2xl font-bold text-white sm:text-3xl">
-                Message sent successfully!
+                {copy.successTitle}
               </h3>
               <p className="mt-3 max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
-                Thank you for contacting CARIX. We have received your message
-                and will get back to you as soon as possible.
+                {copy.successMessage}
               </p>
             </div>
           ) : (
@@ -177,7 +193,7 @@ export default function ContactUs() {
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="First Name"
+                placeholder={copy.fields.firstName}
                 className={inputClass}
                 required
               />
@@ -186,7 +202,7 @@ export default function ContactUs() {
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="Last Name"
+                placeholder={copy.fields.lastName}
                 className={inputClass}
                 required
               />
@@ -197,7 +213,7 @@ export default function ContactUs() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Email"
+              placeholder={copy.fields.email}
               className={inputClass}
               required
             />
@@ -208,7 +224,7 @@ export default function ContactUs() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Phone Number"
+                placeholder={copy.fields.phone}
                 className={inputClass}
                 required
               />
@@ -217,7 +233,7 @@ export default function ContactUs() {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="Subject"
+                placeholder={copy.fields.subject}
                 className={inputClass}
                 required
               />
@@ -227,7 +243,7 @@ export default function ContactUs() {
               name="message"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Message"
+              placeholder={copy.fields.message}
               rows={4}
               className={`${inputClass} resize-none`}
               required
@@ -238,7 +254,7 @@ export default function ContactUs() {
                 {captcha.image ? (
                   <Image
                     src={captcha.image}
-                    alt="Security CAPTCHA"
+                    alt={copy.captchaAlt}
                     width={220}
                     height={52}
                     unoptimized
@@ -258,7 +274,7 @@ export default function ContactUs() {
                       .slice(0, 6)
                   )
                 }
-                placeholder="Enter 6-character code"
+                placeholder={copy.fields.captcha}
                 className="h-[52px] w-full min-w-0 rounded-xl border border-transparent bg-[#F342341A] px-3 text-sm font-medium text-white outline-none placeholder:text-white/50 focus:border-[#FF003C]/60 focus:ring-2 focus:ring-[#FF003C]/20 sm:px-4"
                 maxLength={6}
                 autoComplete="off"
@@ -269,8 +285,8 @@ export default function ContactUs() {
                 onClick={() => void refreshCaptcha()}
                 disabled={isRefreshingCaptcha}
                 className="flex h-[52px] w-[44px] cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-[#0D0D0D] text-white transition-all hover:border-[#FF003C] hover:bg-[#FF003C]/10 hover:text-[#FF003C] sm:w-[52px]"
-                aria-label="Refresh CAPTCHA"
-                title="Refresh CAPTCHA"
+                aria-label={copy.refreshCaptcha}
+                title={copy.refreshCaptcha}
               >
                 <FiRefreshCw
                   className={`text-lg ${isRefreshingCaptcha ? "motion-safe:animate-spin" : ""}`}
@@ -294,7 +310,7 @@ export default function ContactUs() {
               disabled={!isFormComplete || isSubmitting}
               className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#FF003C] to-[#FF003C] py-4 text-base font-bold uppercase text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:text-md lg:py-3"
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? copy.sending : copy.submit}
             </button>
           </form>
           )}

@@ -1,37 +1,22 @@
 import { FaStar, FaUserCircle } from 'react-icons/fa';
 
-const reviews = [
-  {
-    name: 'James Miller',
-    text: '“Carix is absolutely incredible! I can visualize my dream car in seconds. The AI customization feels incredibly realistic.”',
-  },
-  {
-    name: 'Daniel Wilson',
-    text: '“The AI car feature is amazing. It gives me endless inspiration and makes experimenting with new concepts so easy.”',
-  },
-  {
-    name: 'Michael Carter',
-    text: '“I tried different colors and rims on my car before buying anything. Carix saved me time and helped me decide with confidence.”',
-  },
-];
-
-export default function Testimonials() {
+export default function Testimonials({ copy }) {
   return (
     <section className="py-16 sm:py-18 lg:py-26">
       <div className="mycontainer">
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-            What Our Users Says
+            {copy.title}
           </h2>
           <p className="mt-2 text-base font-medium text-white sm:text-lg lg:text-xl">
-            Discover how Carix makes car design more creative, exciting, and effortless.
+            {copy.description}
           </p>
         </div>
 
         {/* Cards */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-          {reviews.map((review, index) => (
+          {copy.reviews.map((review, index) => (
             <div
               key={review.name}
               className={`overflow-hidden rounded-3xl border-b-4 border-[#FF003C] bg-[#FF274B33] ${
