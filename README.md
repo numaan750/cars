@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## RankOnPilot blog integration
+
+The blog listing is available at `/blog`, and published articles use `/blog/[slug]`. Article data is fetched from RankOnPilot and is not stored in an application database.
+
+Copy the RankOnPilot entries from `.env.example` into `.env`, then set the API key, webhook secret, and bearer token from RankOnPilot. `RANKONPILOT_WEBSITE_URL` must be the exact source website registered in RankOnPilot whose posts you want to display. Set `RANKONPILOT_WEBHOOK_URL` to Carix's receiver, `https://www.carix.com/api/rankonpilot`.
+
+The webhook accepts signed `article.publish` events, verifies the bearer token and HMAC signature, and invalidates the cached blog data. Never commit `.env` or expose these credentials in client-side environment variables.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

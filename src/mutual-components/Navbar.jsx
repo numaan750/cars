@@ -8,7 +8,7 @@ import { FaApple } from "react-icons/fa";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Blogs", href: "/blogs" },
+  { label: "Blogs", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];
