@@ -11,7 +11,7 @@ import {
 
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "Blogs", href: "/blog" },
+  { label: "Blog", href: "/blog" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
   { label: "Contact Us", href: "/contact" },
