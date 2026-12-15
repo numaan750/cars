@@ -74,7 +74,7 @@ export default function Hero({ copy, locale = "en" }) {
           href={appStoreUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FF003C] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#D90032] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFFFF4D] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
         >
           {copy.cta}
         </Link>
