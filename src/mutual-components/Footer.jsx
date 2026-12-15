@@ -65,7 +65,7 @@ export default function Footer() {
           </Link>
 
           {/* Links */}
-          <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-8 sm:gap-x-10 lg:gap-x-``10">
+          <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-8 sm:gap-x-10">
             {footerLinks.map((link) => (
               <Link
                 key={link.label}

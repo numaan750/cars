@@ -10,7 +10,7 @@ export default function AboutUs() {
             About Us
           </h2>
           <p className="mt-2 text-base font-medium text-white sm:text-lg lg:text-xl">
-            Helping curious minds discover the story behind every coin.
+            Discover new ways to imagine, customize, and build your dream car.
           </p>
         </div>
 

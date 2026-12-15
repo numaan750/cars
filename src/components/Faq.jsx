@@ -47,7 +47,7 @@ export default function Faq() {
             Frequent Asked Question
           </h2>
           <p className="mt-2 text-base font-medium text-white sm:text-lg lg:text-xl">
-            Find answers of common question about leafio
+            Find answers to common questions about Carix
           </p>
         </div>
 
